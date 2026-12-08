@@ -25,7 +25,7 @@ export default function Header() {
       <div className="container">
         <Link href="/" className="logo-link" aria-label="SOP — Strategic Oversight Partners, home">
           {/* Logo used at its native 310×250 proportions */}
-          <Image src="/brand/sop-logo.png" alt="SOP" width={310} height={250} priority style={{ height: 54, width: "auto" }} />
+          <Image src="/brand/sop-logo.png" alt="SOP" width={310} height={250} priority unoptimized style={{ height: 54, width: "auto" }} />
           <span className="logo-word">
             Strategic Oversight Partners
             <br />

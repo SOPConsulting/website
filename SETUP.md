@@ -9,6 +9,7 @@ Next.js 15 (App Router). Run `npm install`, then `npm run dev` and open http://l
 | `RESEND_API_KEY` | Server only | Resend API key with "Sending access" |
 | `ENQUIRY_TO` | Server only | Inbox(es) for enquiries, comma-separated. **Confirm before launch.** |
 | `ENQUIRY_FROM` | Server only | e.g. `SOP Website <enquiries@sopconsulting.in>`. Must be on a domain verified in Resend. |
+| `SITE_PASSWORD` | Server only | Password for the private preview. The site stays locked if this is unset. |
 | `NEXT_PUBLIC_DRAFT` | Public | `true` shows review notes and blocks indexing. Set `false` at launch. |
 
 Until all three Resend variables are set, the form returns an error and sends nothing. It never shows a false "sent" message.
