@@ -89,9 +89,12 @@ export async function POST(req: Request) {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
-  const from = process.env.ENQUIRY_FROM;
+  // ENQUIRY_FROM wins; otherwise use the domain the Vercel–Resend integration verified.
+  const from =
+    process.env.ENQUIRY_FROM ||
+    (process.env.RESEND_EMAIL_DOMAIN ? `SOP Website <enquiries@${process.env.RESEND_EMAIL_DOMAIN}>` : undefined);
   if (!apiKey || !to.length || !from) {
-    console.error("[enquiry] Email delivery is not configured: set RESEND_API_KEY, ENQUIRY_TO and ENQUIRY_FROM.");
+    console.error("[enquiry] Email delivery is not configured: set RESEND_API_KEY, ENQUIRY_TO and ENQUIRY_FROM (or RESEND_EMAIL_DOMAIN).");
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
