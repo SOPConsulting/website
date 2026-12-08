@@ -27,5 +27,5 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   // Everything except the login page/API, Next.js internals and the logo used on the login page.
-  matcher: ["/((?!login|api/login|_next/static|brand/|favicon.ico|robots.txt).*)"],
+  matcher: ["/((?!login|api/login|_next/static|_vercel|brand/|favicon.ico|robots.txt).*)"],
 };
