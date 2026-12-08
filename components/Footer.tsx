@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <Image src="/brand/sop-mark.png" alt="" width={250} height={180} className="footer-mark" />
+            <Image src="/brand/sop-mark.png" alt="" width={250} height={180} className="footer-mark" unoptimized />
             <p style={{ color: "var(--ivory)", fontFamily: "var(--font-display)", fontSize: 18, marginBottom: 6 }}>
               {site.fullName}
             </p>
