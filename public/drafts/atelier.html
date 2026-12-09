@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SOP · Atelier draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#F2EDE7; --stone-2:#F8F5F1; --ink:#0E1C1C; --ink-2:#3d4a49; --mute:#6b716d;
+  --rule:rgba(14,28,28,.14); --rule-l:rgba(248,245,241,.2); --ochre:#C9A53A;
+  --gut:clamp(20px,3.4vw,48px);
+  --display:"Jost",system-ui,sans-serif; --text:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 16px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.01em;margin:0;line-height:1.06}
+:focus-visible{outline:1px solid var(--ochre);outline-offset:3px}
+.wrap{padding-inline:var(--gut)}
+.label{font:500 12px/1.4 var(--text);letter-spacing:.12em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 20px;border:1px solid currentColor;border-radius:999px;font:500 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;background:transparent;color:inherit;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.pill:hover{background:var(--ink);color:var(--stone-2);border-color:var(--ink)}
+.on-dark .pill:hover,.pill.light:hover{background:var(--stone-2);color:var(--ink);border-color:var(--stone-2)}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:block}
+
+/* ---------- header ---------- */
+.top{position:absolute;inset:0 0 auto;z-index:20;color:var(--stone-2);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px var(--gut)}
+.brand{display:inline-flex;align-items:center;gap:16px}
+.brand img{height:46px;width:auto}
+.brand b{font:500 11px/1.35 var(--text);letter-spacing:.16em;text-transform:uppercase;max-width:13ch}
+.mark-w{filter:brightness(0) invert(1)}
+.mark-c{mix-blend-mode:multiply}
+.top nav{display:flex;gap:clamp(28px,6vw,96px)}
+.top nav a,.bar .menu-btn,.top .menu-btn{font:500 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;position:relative;padding:6px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.top nav a:hover::after{transform:scaleX(1)}
+.menu-btn{display:none}
+.bar{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px var(--gut);background:rgba(242,237,231,.92);backdrop-filter:saturate(1.2) blur(6px);-webkit-backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--rule);transform:translateY(-101%);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.bar.show{transform:none}
+.bar .brand img{height:34px}
+.bar .menu-btn{display:inline-flex;align-items:center;gap:12px}
+.bar .menu-btn i,.top .menu-btn i{display:inline-grid;gap:5px;width:22px}
+.bar .menu-btn i::before,.bar .menu-btn i::after,.top .menu-btn i::before,.top .menu-btn i::after{content:"";height:1px;background:currentColor;display:block}
+
+/* menu overlay */
+.menu{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--stone-2);display:grid;grid-template-rows:auto 1fr auto;padding:22px var(--gut) 32px;visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s}
+.menu:target,.menu.open{visibility:visible;opacity:1}
+.menu-head{display:flex;justify-content:space-between;align-items:center}
+.menu-head img{height:34px;width:auto}
+.menu ol{list-style:none;margin:0;padding:0;align-self:center;display:grid;gap:4px}
+.menu ol a{font:300 clamp(44px,8vw,96px)/1.08 var(--display);letter-spacing:-.01em;display:inline-block;transition:opacity .3s}
+.menu ol:hover a{opacity:.4}.menu ol a:hover{opacity:1}
+.menu-foot{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:14px;color:rgba(248,245,241,.7)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:var(--stone-2);background:#1b1a17}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,18,.45) 0%,rgba(10,18,18,0) 22%,rgba(10,18,18,0) 45%,rgba(10,18,18,.72) 100%)}
+.hero-copy{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(36px,7vh,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px}
+.hero h1{font-size:clamp(46px,7.4vw,118px);line-height:1}
+.hero p{margin-top:24px;max-width:46ch;font-size:17px;color:rgba(248,245,241,.86)}
+.hero .pill{margin-top:30px}
+.hero-cap{font:500 11px/1.5 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(248,245,241,.7);text-align:right;max-width:22ch}
+
+/* ---------- who we are ---------- */
+.who{padding-block:clamp(96px,14vw,180px) clamp(80px,10vw,140px)}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.who h2{font-size:clamp(40px,4.6vw,68px)}
+.who-copy{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 24px;max-width:640px}
+.who-copy .label{padding-top:12px}
+.who-copy .big{font:300 clamp(22px,2.15vw,31px)/1.34 var(--display);letter-spacing:-.005em}
+.who-copy .small{grid-column:2;color:var(--ink-2);max-width:52ch;margin-top:18px}
+.who-copy .pill{grid-column:2;justify-self:start;margin-top:30px}
+.who-media{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);margin-top:clamp(64px,8vw,120px);align-items:start}
+.who-media figure{margin:0}
+.who-media .a{width:72%}
+.who-media .b{margin-top:clamp(120px,16vw,260px)}
+.frame{overflow:hidden;background:#d9d1c6}
+.frame img{width:100%;height:100%;object-fit:cover}
+.who-media .a .frame{aspect-ratio:4/5}
+.who-media .b .frame{aspect-ratio:16/11}
+figcaption{margin-top:14px;font:500 11px/1.5 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- audience ---------- */
+.aud{padding-block:clamp(70px,9vw,120px);border-top:1px solid var(--rule)}
+.aud-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);margin-bottom:clamp(48px,6vw,80px)}
+.aud-head h2{font-size:clamp(34px,3.6vw,52px)}
+.aud-head p{color:var(--ink-2);max-width:50ch;font-size:17px;align-self:end}
+.aud ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut)}
+.aud li{border-top:1px solid var(--ink);padding-top:22px}
+.aud li h3{font-size:26px;margin-bottom:12px}
+.aud li p{color:var(--ink-2);font-size:15px;max-width:40ch}
+
+/* ---------- services ---------- */
+.svc{background:var(--stone-2);padding:clamp(90px,11vw,150px) 0}
+.svc-intro{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);margin-bottom:clamp(50px,6vw,90px)}
+.svc-intro .label{color:var(--mute)}
+.svc-intro p{font:300 clamp(22px,2vw,28px)/1.35 var(--display);max-width:30ch}
+.svc-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--gut);border-top:1px solid var(--rule);padding:clamp(36px,4vw,56px) 0}
+.svc-row:last-child{border-bottom:1px solid var(--rule)}
+.svc-row h3{font-size:clamp(52px,7.2vw,112px);line-height:.95;text-transform:lowercase;letter-spacing:-.02em}
+.svc-row .desc{font-size:17px;max-width:46ch}
+.svc-row ul{list-style:none;margin:28px 0 0;padding:0}
+.svc-row li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;border-top:1px solid var(--rule);padding:14px 0;font-size:15px;color:var(--ink-2)}
+.svc-row li b{font-weight:500;color:var(--ink)}
+.svc-row .pill{margin-top:30px}
+
+/* ---------- projects stack ---------- */
+.proj-head{padding-block:clamp(90px,11vw,150px) clamp(40px,5vw,64px);display:flex;justify-content:space-between;align-items:end;gap:24px}
+.proj-head h2{font-size:clamp(40px,4.6vw,68px)}
+.proj-head p{color:var(--ink-2);max-width:44ch}
+.stack{position:relative}
+.card{position:sticky;top:0;height:100svh;overflow:hidden}
+.card-in{position:absolute;inset:0;background:#1a2222;transform-origin:50% 0;will-change:transform}
+.card .shade{position:absolute;inset:0;background:#0a1212;opacity:0;pointer-events:none;z-index:3}
+.card .media{position:absolute;inset:0}
+.card .media img{width:100%;height:100%;object-fit:cover}
+.card .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,18,.25) 0%,rgba(10,18,18,0) 30%,rgba(10,18,18,.68) 100%)}
+.card-copy{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(32px,6vh,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;color:var(--stone-2)}
+.card-copy h3{font-size:clamp(44px,6vw,96px);line-height:1}
+.card-copy .pill{margin-top:26px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font:500 12px/1.45 var(--text);letter-spacing:.12em;text-transform:uppercase}
+.meta span{display:block;opacity:.62;margin-bottom:6px}
+.card.text-card .card-in{background:var(--ink)}
+.card.text-card .big-name{position:absolute;left:var(--gut);right:var(--gut);top:clamp(110px,18vh,190px);color:rgba(248,245,241,.07);font:300 clamp(120px,19vw,320px)/.86 var(--display);letter-spacing:-.03em;pointer-events:none}
+.card.text-card .note{position:absolute;right:var(--gut);top:clamp(110px,18vh,190px);max-width:34ch;color:rgba(248,245,241,.72);font-size:16px;z-index:2}
+.card.matte .card-in{background:var(--stone-2)}
+.card.matte .media{inset:clamp(90px,12vh,130px) var(--gut) clamp(200px,28vh,280px)}
+.card.matte .media img{object-fit:contain}
+.card.matte .card-copy{color:var(--ink)}
+.card.matte .grad{display:none}
+
+/* index */
+.index{padding-block:clamp(90px,11vw,150px)}
+.index-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);margin-bottom:40px}
+.index-head h2{font-size:clamp(34px,3.6vw,52px)}
+.index-head p{color:var(--ink-2);max-width:48ch;align-self:end}
+.index-list{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--gut)}
+.index-list li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid var(--rule);font-size:15px}
+.index-list li span:first-child{font-family:var(--display);font-size:19px;font-weight:300;line-height:1.3}
+.index-list li span:not(:first-child){color:var(--mute);font-size:14px}
+
+/* ---------- team ---------- */
+.team{background:var(--stone-2);padding:clamp(90px,11vw,150px) 0}
+.team-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);margin-bottom:clamp(56px,7vw,100px)}
+.team-head h2{font-size:clamp(40px,4.6vw,68px)}
+.team-head .r p{font:300 clamp(20px,1.8vw,26px)/1.4 var(--display);max-width:34ch}
+.team-head .r .facts{margin-top:22px;font:400 15px/1.6 var(--text);color:var(--ink-2);max-width:50ch}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.person .frame{aspect-ratio:4/5;background:#cdc2b3}
+.person .frame img{object-position:50% 18%}
+.person h3{font-size:34px;margin-top:24px}
+.person .role{margin-top:8px;color:var(--mute)}
+.person .bio{margin-top:16px;color:var(--ink-2);max-width:50ch;font-size:15px}
+.person .cred{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute);max-width:50ch}
+.advisors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin-top:clamp(70px,8vw,120px);align-items:start}
+.advisors .person .frame{aspect-ratio:1/1}
+.advisors .person h3{font-size:24px;margin-top:18px}
+.advisors .person .bio{font-size:14px}
+.text-person{border-top:1px solid var(--ink);padding-top:20px}
+.text-person h3{font-size:24px}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink);color:var(--stone-2);padding:clamp(100px,12vw,170px) 0 clamp(60px,7vw,90px)}
+.contact h2{font-size:clamp(46px,6.6vw,104px);max-width:12ch}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);margin-top:clamp(56px,7vw,96px)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.people div{border-top:1px solid var(--rule-l);padding-top:20px}
+.people h3{font-size:24px}
+.people .label{color:rgba(248,245,241,.55);margin:8px 0 18px}
+.people a{display:block;font-size:16px;line-height:1.9;color:rgba(248,245,241,.9);width:max-content;max-width:100%;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.people a:hover{background-size:100% 1px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+form label{display:grid;gap:6px;font:500 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(248,245,241,.55)}
+form .full{grid-column:1/-1}
+input,textarea{font:400 16px/1.5 var(--text);color:var(--stone-2);background:transparent;border:0;border-bottom:1px solid var(--rule-l);padding:10px 0;border-radius:0;outline:0;transition:border-color .3s;width:100%}
+input:focus,textarea:focus{border-color:var(--ochre)}
+textarea{resize:vertical;min-height:96px}
+form .pill{justify-self:start}
+.form-msg{grid-column:1/-1;font-size:14px;color:rgba(248,245,241,.75);min-height:1.5em}
+footer{background:var(--ink);color:rgba(248,245,241,.6);padding:0 0 40px;font-size:13px}
+.foot{display:grid;grid-template-columns:auto 1fr auto;gap:24px 48px;align-items:end;border-top:1px solid var(--rule-l);padding-top:36px}
+.chip{display:inline-grid;place-items:center;background:var(--stone-2);border-radius:999px;width:72px;height:72px}
+.chip img{height:44px;width:auto;mix-blend-mode:multiply}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;justify-self:center}
+.foot nav a{font:500 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(248,245,241,.8)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .top nav{display:none}
+  .top .menu-btn{display:inline-flex;align-items:center;gap:12px}
+  .brand img{height:38px}
+  .brand b{display:none}
+  .hero-copy{grid-template-columns:1fr}
+  .hero-cap{display:none}
+  .who-grid,.aud-head,.svc-intro,.index-head,.team-head,.contact-grid{grid-template-columns:1fr;gap:28px}
+  .who-copy{grid-template-columns:1fr}
+  .who-copy .small,.who-copy .pill{grid-column:1}
+  .who-copy .label{padding-top:0}
+  .who-media{grid-template-columns:1fr 1fr;gap:16px}
+  .who-media .a{width:100%}
+  .who-media .b{margin-top:90px}
+  .aud ol{grid-template-columns:1fr;gap:36px}
+  .svc-row{grid-template-columns:1fr;gap:20px}
+  .svc-row li{grid-template-columns:1fr;gap:4px}
+  .proj-head{flex-direction:column;align-items:start}
+  .card-copy{grid-template-columns:1fr;gap:22px}
+  .meta{grid-template-columns:1fr 1fr;gap:14px}
+  .card.text-card .note{left:var(--gut);right:var(--gut);top:auto;bottom:clamp(240px,40vh,320px)}
+  .card.text-card .big-name{top:96px}
+  .card.matte .media{inset:110px 16px auto 16px;height:34svh}
+  .card.matte .media img{object-position:50% 50%}
+  .index-list{columns:1}
+  .founders{grid-template-columns:1fr;gap:64px}
+  .advisors{grid-template-columns:1fr 1fr;gap:36px 16px}
+  .people{grid-template-columns:1fr;gap:28px}
+  form{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .foot nav{justify-self:start}
+}
+@media (max-width:560px){
+  .index-list li{grid-template-columns:1fr 1fr;gap:2px 12px}
+  .index-list li span:first-child{grid-column:1/-1}
+  .advisors .person h3{font-size:21px}
+  .card-copy h3{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.bar,.menu{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="SOP, home"><img class="mark-w" src="/brand/sop-mark.png" alt=""><b>Strategic Oversight Partners</b></a>
+  <nav aria-label="Primary">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#team">Team</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="menu-btn" href="#menu" aria-controls="menu"><i aria-hidden="true"></i>Menu</a>
+</header>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <a class="brand" href="#top" tabindex="-1"><img class="mark-c" src="/brand/sop-mark.png" alt="SOP"></a>
+  <a class="menu-btn" href="#menu" tabindex="-1"><i aria-hidden="true"></i>Menu</a>
+</div>
+
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <div class="menu-head">
+    <img class="mark-w" src="/brand/sop-mark.png" alt="SOP">
+    <a class="pill light" href="#" data-close>Close</a>
+  </div>
+  <ol>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+  <div class="menu-foot">
+    <a href="mailto:anisha@sopconsulting.in">anisha@sopconsulting.in</a>
+    <a href="mailto:manish@sopconsulting.in">manish@sopconsulting.in</a>
+  </div>
+</div>
+
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="hero-img"><img src="/images/projects/jim-corbett-spa.jpg" alt="Spa entrance at Radisson Individuals Jim Corbett, lit at dusk"></div>
+  <div class="hero-copy">
+    <div>
+      <h1 data-lines><span class="ln"><span>The right decisions</span></span><span class="ln"><span>at the right time.</span></span></h1>
+      <p data-fade>SOP guides hotel owners and landowners through the decisions that set cost, programme and quality, from the first brief to handover.</p>
+      <a class="pill light" href="#contact" data-fade>Discuss your project</a>
+    </div>
+    <p class="hero-cap" data-fade>Radisson Individuals, Jim Corbett</p>
+  </div>
+</section>
+
+<section class="who wrap" id="about">
+  <div class="who-grid">
+    <h2 data-lines><span class="ln"><span>Who we are</span></span></h2>
+    <div class="who-copy">
+      <span class="label">Overview</span>
+      <p class="big" data-fade>Strategic Oversight Partners is a development manager for hospitality projects. We combine structured project management and delivery oversight with hospitality knowledge of design, cost, procurement, timelines and execution strategy.</p>
+      <p class="small" data-fade>A hotel involves 10 to 12 specialist consultants, strict brand standards and significant capital. Owners rarely have one authority aligning it all with their commercial goals. SOP is that authority.</p>
+      <a class="pill" href="#services" data-fade>Our services</a>
+    </div>
+  </div>
+  <div class="who-media">
+    <figure class="a"><div class="frame" data-reveal><img data-speed="-8" src="/images/projects/radisson-individuals-nainital.jpg" alt="Arrival lobby at Radisson Individuals Nainital"></div><figcaption>Radisson Individuals, Nainital</figcaption></figure>
+    <figure class="b"><div class="frame" data-reveal><img data-speed="8" src="/images/projects/westin-hyderabad.jpg" alt="Lobby lounge at Westin Hyderabad"></div><figcaption>Westin, Hyderabad</figcaption></figure>
+  </div>
+</section>
+
+<section class="aud wrap" aria-labelledby="aud-h">
+  <div class="aud-head">
+    <h2 id="aud-h" data-lines><span class="ln"><span>Who we work with</span></span></h2>
+    <p data-fade>Most of the decisions that set a hotel's cost and programme are taken before construction starts. We work with owners at that point, wherever the project stands.</p>
+  </div>
+  <ol>
+    <li data-fade><h3>Landowners considering a hotel</h3><p>What the site could hold, what it is likely to cost and how long it is likely to take, before you commit.</p></li>
+    <li data-fade><h3>First-time hotel owners</h3><p>A clear sequence of decisions, experienced advice at each one, and governance across every consultant and contractor.</p></li>
+    <li data-fade><h3>Owners of partly built or operating hotels</h3><p>What it takes to finish a stalled project, or to reposition, rebrand or prepare a hotel for an operator.</p></li>
+  </ol>
+</section>
+
+<section class="svc" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="svc-intro">
+      <span class="label" id="svc-h">Services</span>
+      <p data-fade>Two services. One helps you decide; the other carries those decisions through to handover.</p>
+    </div>
+    <div class="svc-row">
+      <h3 data-lines><span class="ln"><span>advisory</span></span></h3>
+      <div data-fade>
+        <p class="desc">Feasibility studies for undeveloped land, partly built projects and existing hotels, so you know what a development or change involves before you commit.</p>
+        <ul>
+          <li><b>Undeveloped land</b><span>The potential scale of a hotel on the site, the likely development cost and the likely timeline.</span></li>
+          <li><b>Partially built project</b><span>What is required to complete it, and the design and cost implications of doing so.</span></li>
+          <li><b>Existing hotel</b><span>Repositioning or rebranding, changing category, or preparing the hotel for an operator.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-row">
+      <h3 data-lines><span class="ln"><span>development</span></span><span class="ln"><span>management</span></span></h3>
+      <div data-fade>
+        <p class="desc">Project management combined with hospitality-specific decision-making. Led by SOP through pre-construction and audited through construction.</p>
+        <ul>
+          <li><b>Design management</b><span>Brief, consultant appointments, coordination and structured design reviews.</span></li>
+          <li><b>Cost management</b><span>Cost plan, BOQs, pre-tender estimate and value engineering, stage by stage.</span></li>
+          <li><b>Tender management</b><span>Procurement packaging, documentation, evaluation and award support.</span></li>
+          <li><b>Programme management</b><span>One master schedule for design, procurement and construction.</span></li>
+          <li><b>Construction oversight</b><span>Sequence, resourcing, shop drawings, prototypes and early warning on risk.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="proj-h">
+  <div class="proj-head wrap">
+    <h2 id="proj-h" data-lines><span class="ln"><span>Projects</span></span></h2>
+    <p data-fade>SOP is Development Manager on Westin Nagpur, under construction, and on JW Marriott Dharamshala, in design.</p>
+  </div>
+  <div class="stack">
+    <article class="card text-card">
+      <div class="card-in">
+        <div class="big-name" aria-hidden="true">Nagpur</div>
+        <p class="note">SOP is guiding the development of Westin Nagpur as a whole, as Development Manager, through construction.</p>
+        <div class="card-copy">
+          <div><h3>Westin Nagpur</h3><a class="pill light" href="#index">View project</a></div>
+          <div class="meta"><div><span>SOP role</span>Development Manager</div><div><span>Status</span>Under construction</div><div><span>Location</span>Nagpur</div></div>
+        </div>
+      </div><div class="shade"></div>
+    </article>
+    <article class="card matte">
+      <div class="card-in">
+        <div class="media"><img src="/images/projects/jw-marriott-dharamshala.jpg" alt="Section drawing of JW Marriott Dharamshala stepping down a hillside"></div>
+        <div class="card-copy">
+          <div><h3>JW Marriott Dharamshala</h3><a class="pill" href="#index">View project</a></div>
+          <div class="meta"><div><span>SOP role</span>Development Management</div><div><span>Status</span>Design ongoing</div><div><span>Architect</span>VIA Design, New Delhi</div></div>
+        </div>
+      </div><div class="shade"></div>
+    </article>
+    <article class="card">
+      <div class="card-in">
+        <div class="media"><img src="/images/projects/westin-hyderabad.jpg" alt="Lobby at Westin Hyderabad"></div><div class="grad"></div>
+        <div class="card-copy">
+          <div><h3>Westin Hyderabad</h3><a class="pill light" href="#index">View project</a></div>
+          <div class="meta"><div><span>SOP role</span>Design Management &amp; Cost Control</div><div><span>Status</span>Renovation design</div><div><span>Location</span>Hyderabad</div></div>
+        </div>
+      </div><div class="shade"></div>
+    </article>
+    <article class="card">
+      <div class="card-in">
+        <div class="media"><img src="/images/projects/jim-corbett-restaurant.jpg" alt="Restaurant at Radisson Individuals Jim Corbett"></div><div class="grad"></div>
+        <div class="card-copy">
+          <div><h3>Radisson Individuals Jim Corbett</h3><a class="pill light" href="#index">View project</a></div>
+          <div class="meta"><div><span>SOP role</span>Design Management &amp; Cost Control</div><div><span>Status</span>Renovation ongoing</div><div><span>Owner</span>DS Group</div></div>
+        </div>
+      </div><div class="shade"></div>
+    </article>
+    <article class="card">
+      <div class="card-in">
+        <div class="media"><img src="/images/projects/marriott-bangalore.jpg" alt="Show kitchen at Marriott Bangalore"></div><div class="grad"></div>
+        <div class="card-copy">
+          <div><h3>Marriott Bangalore</h3><a class="pill light" href="#index">View project</a></div>
+          <div class="meta"><div><span>SOP role</span>Design Management &amp; Cost Control</div><div><span>Status</span>Renovation design</div><div><span>Owner</span>Chalet Hotels</div></div>
+        </div>
+      </div><div class="shade"></div>
+    </article>
+    <article class="card">
+      <div class="card-in">
+        <div class="media"><img src="/images/projects/radisson-blu-kolkata.jpg" alt="Rendering of Radisson Blu Kolkata"></div><div class="grad"></div>
+        <div class="card-copy">
+          <div><h3>Radisson Blu Kolkata</h3><a class="pill light" href="#index">View project</a></div>
+          <div class="meta"><div><span>SOP role</span>Design Management &amp; Cost Control</div><div><span>Status</span>Construction ongoing</div><div><span>Owner</span>DS Group</div></div>
+        </div>
+      </div><div class="shade"></div>
+    </article>
+  </div>
+
+  <div class="index wrap" id="index">
+    <div class="index-head">
+      <h2 data-lines><span class="ln"><span>All sixteen projects</span></span></h2>
+      <p data-fade>New builds, expansions and renovations where SOP is engaged for development management, or for design management and cost control.</p>
+    </div>
+    <ul class="index-list">
+      <li><span>Westin Nagpur</span><span>Nagpur</span><span>Under construction</span></li>
+      <li><span>JW Marriott Dharamshala</span><span>Dharamshala</span><span>Design ongoing</span></li>
+      <li><span>Radisson Blu</span><span>Kolkata</span><span>Construction ongoing</span></li>
+      <li><span>Radisson Blu</span><span>Guwahati</span><span>Expansion ongoing</span></li>
+      <li><span>Radisson Individuals</span><span>Nainital</span><span>Renovation ongoing</span></li>
+      <li><span>Radisson Individuals, Rooms</span><span>Jim Corbett</span><span>Renovation ongoing</span></li>
+      <li><span>Radisson Individuals, Spa</span><span>Jim Corbett</span><span>Renovation ongoing</span></li>
+      <li><span>Radisson Individuals, Restaurant</span><span>Jim Corbett</span><span>Renovation ongoing</span></li>
+      <li><span>Retail-cum-Hotel Complex</span><span>Nagrota</span><span>Design ongoing</span></li>
+      <li><span>Taj Gateway</span><span>Mohali</span><span>Design ongoing</span></li>
+      <li><span>10 Boulevard</span><span>Gurgaon</span><span>Construction ongoing</span></li>
+      <li><span>Downtown Resort</span><span>Dharuhera</span><span>Completed</span></li>
+      <li><span>Open-Tap Bars</span><span>Gurgaon</span><span>Completed</span></li>
+      <li><span>Marriott</span><span>Bangalore</span><span>Renovation design</span></li>
+      <li><span>Westin</span><span>Hyderabad</span><span>Renovation design</span></li>
+      <li><span>Hyatt Centric</span><span>Kathmandu</span><span>Completed</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="team" id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="team-head">
+      <h2 id="team-h" data-lines><span class="ln"><span>Every engagement</span></span><span class="ln"><span>is led by a founder</span></span></h2>
+      <div class="r">
+        <p data-fade>Anisha or Manish Sachdeva is Project Director on every SOP engagement, supported by senior specialists in MEP engineering, cost and procurement, and design management.</p>
+        <p class="facts" data-fade>Between them, the founders bring 20+ years in hospitality, ₹1,600 Cr+ in total project mandates and 25+ projects across new builds, renovations and conversions.</p>
+      </div>
+    </div>
+    <div class="founders">
+      <article class="person">
+        <div class="frame" data-reveal><img src="/images/team/anisha-sachdeva.jpg" alt="Anisha Sachdeva"></div>
+        <h3>Anisha Sachdeva</h3>
+        <p class="role label">Co-Founder · Design Management &amp; Project Strategy</p>
+        <p class="bio">Anisha's work centres on process, design governance, cost control and procurement strategy. She is Independent Strategic Advisor to DS Group across its hospitality portfolio, and established SOP as an approved Technical Services Partner for Hilton Garden Inn projects.</p>
+        <p class="cred">PMP certified · FIDIC trained · 25+ years' experience · 17 years in hospitality development</p>
+      </article>
+      <article class="person">
+        <div class="frame" data-reveal><img src="/images/team/manish-sachdeva.jpg" alt="Manish Sachdeva"></div>
+        <h3>Manish Sachdeva</h3>
+        <p class="role label">Co-Founder · Hospitality Design &amp; Cost Strategy</p>
+        <p class="bio">Manish has been a hospitality asset owner as well as a project and design manager. He directed the full renovation and repositioning of a 5-acre urban resort, from concept to operational launch, and led the repositioning and rebranding of a loss-making property.</p>
+        <p class="cred">29+ years across design strategy, pre-construction and asset advisory</p>
+      </article>
+    </div>
+    <div class="advisors">
+      <article class="person">
+        <div class="frame" data-reveal><img src="/images/team/somnath-chakravarty.jpg" alt="Somnath Chakravarty"></div>
+        <h3>Somnath Chakravarty</h3>
+        <p class="role label">Senior Advisor · MEP Engineering</p>
+        <p class="bio">40+ years in electro-mechanical engineering for high-end hospitality, including 28 years with Indian Hotels Company (Taj).</p>
+      </article>
+      <article class="person">
+        <div class="frame" data-reveal><img src="/images/team/rajinder-malhotra.jpg" alt="Rajinder Malhotra"></div>
+        <h3>Rajinder Malhotra</h3>
+        <p class="role label">Senior Advisor · Cost &amp; Procurement</p>
+        <p class="bio">38+ years in cost planning, tendering, procurement and financial closure, with deep FIDIC and GCC contract experience.</p>
+      </article>
+      <article class="person text-person">
+        <h3>Devendra</h3>
+        <p class="role label">Head of Design Management</p>
+        <p class="bio">Devendra heads Design Management at SOP.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact on-dark" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h" data-lines><span class="ln"><span>Tell us where your</span></span><span class="ln"><span>project stands.</span></span></h2>
+    <div class="contact-grid">
+      <div class="people">
+        <div>
+          <h3>Anisha Sachdeva</h3><p class="label">Co-Founder</p>
+          <a href="mailto:anisha@sopconsulting.in">anisha@sopconsulting.in</a>
+          <a href="tel:+919810100243">+91 98101 00243</a>
+        </div>
+        <div>
+          <h3>Manish Sachdeva</h3><p class="label">Co-Founder</p>
+          <a href="mailto:manish@sopconsulting.in">manish@sopconsulting.in</a>
+          <a href="tel:+919811271823">+91 98112 71823</a>
+        </div>
+      </div>
+      <form id="enq" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Phone<input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="full">Where does your project stand?<textarea name="message" rows="3"></textarea></label>
+        <button class="pill light" type="submit">Send enquiry</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span class="chip"><img src="/brand/sop-mark.png" alt="SOP"></span>
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+      <div>Development Management Consultants for Hospitality Projects<br>© 2026 Strategic Oversight Partners</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var menu = document.getElementById('menu');
+  var bar = document.getElementById('bar');
+  var lenis = null;
+
+  // draft form
+  document.getElementById('enq').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-msg').textContent = 'This is a draft; the live form sends to the founders.';
+  });
+
+  // compact bar after hero
+  function onScroll(){
+    var y = window.scrollY || 0;
+    var show = y > window.innerHeight * 0.85;
+    bar.classList.toggle('show', show);
+    bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    bar.querySelectorAll('a').forEach(function(a){ a.tabIndex = show ? 0 : -1; });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // menu + anchors
+  function openMenu(){ menu.classList.add('open'); if(lenis) lenis.stop(); }
+  function closeMenu(){ menu.classList.remove('open'); if(location.hash === '#menu') history.replaceState(null,'',location.pathname); if(lenis) lenis.start(); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]'); if(!a) return;
+    var h = a.getAttribute('href');
+    if(h === '#menu'){ e.preventDefault(); openMenu(); return; }
+    if(a.hasAttribute('data-close') || h === '#'){ e.preventDefault(); closeMenu(); return; }
+    var t = document.querySelector(h); if(!t) return;
+    e.preventDefault(); closeMenu();
+    if(lenis) lenis.scrollTo(t, {offset: 0, duration: 1.4}); else t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+
+  if(reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  if(window.Lenis){
+    lenis = new Lenis({lerp: 0.09});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  var ease = 'power3.out';
+
+  // hero
+  gsap.fromTo('.hero-img img', {scale: 1.08}, {scale: 1, duration: 2.4, ease: 'power2.out'});
+  gsap.from('.hero [data-lines] .ln > span', {yPercent: 110, duration: 1.3, ease: 'power4.out', stagger: .12, delay: .25});
+  gsap.from('.hero [data-fade]', {y: 18, opacity: 0, duration: 1, ease: ease, stagger: .1, delay: .75});
+  gsap.from('.top > *', {opacity: 0, y: -10, duration: .9, ease: ease, stagger: .08, delay: .4});
+  gsap.to('.hero-img', {yPercent: 14, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+
+  // line reveals
+  gsap.utils.toArray('main [data-lines]').forEach(function(el){
+    if(el.closest('.hero')) return;
+    gsap.from(el.querySelectorAll('.ln > span'), {yPercent: 110, duration: 1.15, ease: 'power4.out', stagger: .1,
+      scrollTrigger: {trigger: el, start: 'top 88%'}});
+  });
+  // fades
+  gsap.utils.toArray('main [data-fade]').forEach(function(el){
+    if(el.closest('.hero')) return;
+    gsap.from(el, {y: 24, opacity: 0, duration: 1.05, ease: ease, scrollTrigger: {trigger: el, start: 'top 90%'}});
+  });
+  // image reveals
+  gsap.utils.toArray('[data-reveal]').forEach(function(el){
+    var img = el.querySelector('img');
+    var tl = gsap.timeline({scrollTrigger: {trigger: el, start: 'top 85%'}});
+    tl.from(el, {clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'power3.inOut'})
+      .from(img, {scale: 1.18, duration: 1.8, ease: 'power3.out'}, 0);
+  });
+  // parallax
+  gsap.utils.toArray('[data-speed]').forEach(function(img){
+    var s = parseFloat(img.dataset.speed);
+    gsap.set(img, {scale: 1.12});
+    gsap.fromTo(img, {yPercent: -s}, {yPercent: s, ease: 'none',
+      scrollTrigger: {trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true}});
+  });
+
+  // sticky stack: previous card recedes as the next slides over
+  var cards = gsap.utils.toArray('.card');
+  cards.forEach(function(card, i){
+    var next = cards[i + 1]; if(!next) return;
+    var st = {trigger: next, start: 'top bottom', end: 'top top', scrub: true};
+    gsap.to(card.querySelector('.card-in'), {scale: .92, y: -30, ease: 'none', scrollTrigger: st});
+    gsap.to(card.querySelector('.shade'), {opacity: .55, ease: 'none', scrollTrigger: st});
+  });
+  cards.forEach(function(card){
+    var img = card.querySelector('.media img');
+    if(img && !card.classList.contains('matte')) gsap.fromTo(img, {scale: 1.15}, {scale: 1, ease: 'none', scrollTrigger: {trigger: card, start: 'top bottom', end: 'top top', scrub: true}});
+    gsap.from(card.querySelectorAll('.card-copy h3, .card-copy .pill, .meta > div'), {y: 30, opacity: 0, duration: 1, ease: ease, stagger: .06,
+      scrollTrigger: {trigger: card, start: 'top 45%'}});
+  });
+
+  // index rows
+  gsap.from('.index-list li', {opacity: 0, y: 12, duration: .7, ease: ease, stagger: .035, scrollTrigger: {trigger: '.index-list', start: 'top 85%'}});
+})();
+</script>
+</body>
+</html>
