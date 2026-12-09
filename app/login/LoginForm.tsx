@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import styles from "./login.module.css";
 
 export default function LoginForm() {
   const params = useSearchParams();
@@ -25,27 +26,30 @@ export default function LoginForm() {
       return;
     }
     setBusy(false);
-    setError(
-      res?.status === 401
-        ? "That password isn’t right."
-        : res?.status === 503
-          ? "The site password hasn’t been set up on the server yet."
-          : "Something went wrong. Please try again."
-    );
+    setError(res?.status === 401 ? "Incorrect password." : "Something went wrong. Please try again.");
   }
 
   return (
-    <form onSubmit={onSubmit} className="form" style={{ marginTop: 36 }}>
-      <div className="field" data-invalid={!!error}>
-        <label htmlFor="pw" style={{ color: "var(--ivory)" }}>Password</label>
-        <input id="pw" type="password" autoComplete="current-password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} required />
-        {error && <span className="err" role="alert" style={{ color: "#f0a39d" }}>{error}</span>}
-      </div>
-      <div>
-        <button className="btn btn-primary" type="submit" disabled={busy || !password}>
-          {busy ? "Checking…" : "Enter"} <span className="arrow" aria-hidden="true">→</span>
-        </button>
-      </div>
+    <form onSubmit={onSubmit} className={styles.form}>
+      <input
+        className={styles.input}
+        type="password"
+        aria-label="Password"
+        placeholder="Password"
+        autoComplete="current-password"
+        autoFocus
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+      <button className={styles.button} type="submit" disabled={busy}>
+        {busy ? "Checking…" : "Enter"}
+      </button>
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

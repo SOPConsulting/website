@@ -1,0 +1,98 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 24px 20px;
+  overflow-y: auto;
+}
+
+.box {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.mark {
+  width: 56px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.name {
+  margin: 18px 0 0;
+  font: 500 15px/1.2 var(--font-jost), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.note {
+  margin: 40px 0 0;
+  font: 400 14px/1.6 var(--font-inter), system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.6);
+  text-wrap: balance;
+}
+
+.form {
+  width: 100%;
+  max-width: 340px;
+  margin-top: 28px;
+  display: grid;
+  gap: 10px;
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0;
+  font: 400 16px var(--font-inter), system-ui, sans-serif;
+  text-align: center;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus,
+.input:focus-visible {
+  border-color: #fff;
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.02em;
+}
+
+.button {
+  height: 46px;
+  background: #fff;
+  color: #000;
+  border: 0;
+  border-radius: 0;
+  font: 500 14px var(--font-inter), system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.error {
+  margin: 4px 0 0;
+  font: 400 13px var(--font-inter), system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+}
