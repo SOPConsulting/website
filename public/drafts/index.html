@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SOP Redesign Options</title>
+<style>
+  :root { --bg:#f4f2ee; --ink:#17181a; --muted:#6a6862; --line:rgba(23,24,26,.12); --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --ink:#ecebe7; --muted:#9c9a94; --line:rgba(236,235,231,.14); --card:#1c1c1c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:1240px; margin:0 auto; padding:56px 16px 96px; }
+  h1 { font-weight:500; font-size:clamp(28px,4vw,40px); letter-spacing:-.01em; margin:0 0 10px; }
+  .intro { color:var(--muted); max-width:62ch; margin:0 0 40px; }
+  .grid { display:grid; gap:20px; }
+  @media (min-width:820px) { .grid { grid-template-columns:1fr 1fr; } }
+  .opt { background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; }
+  .shots { display:grid; grid-template-columns:3.2fr 1fr; gap:1px; background:var(--line); border-bottom:1px solid var(--line); }
+  .shots img { width:100%; height:240px; object-fit:cover; object-position:top; display:block; background:var(--bg); }
+  .body { padding:20px 22px 24px; display:grid; gap:8px; }
+  .k { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  h2 { font-size:21px; font-weight:500; margin:0; }
+  p { margin:0; color:var(--muted); font-size:15px; }
+  a.btn { margin-top:10px; justify-self:start; color:var(--ink); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px; font-size:14px; }
+  .notes { margin-top:48px; border-top:1px solid var(--line); padding-top:24px; color:var(--muted); font-size:14.5px; }
+  .notes a { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>SOP website: six redesign directions</h1>
+  <p class="intro">Static drafts for feedback only. Each option is a full homepage-led prototype using the same content and real SOP assets. Nothing here has been built into the live site yet. Open each one on desktop and on your phone, then tell us which direction (or which parts of several) to take forward.</p>
+
+  <div class="grid">
+    <article class="opt"><div class="shots"><img src="/drafts/shots/option-a-desktop.jpg" alt="Option A desktop"><img src="/drafts/shots/option-a-mobile.jpg" alt="Option A mobile"></div>
+      <div class="body"><span class="k">Option A</span><h2>Swiss Monograph</h2><p>Daylight palette on a strict architectural grid. Type and alignment do the work.</p><a class="btn" href="/drafts/option-a.html">Open option A →</a></div></article>
+    <article class="opt"><div class="shots"><img src="/drafts/shots/option-b-desktop.jpg" alt="Option B desktop"><img src="/drafts/shots/option-b-mobile.jpg" alt="Option B mobile"></div>
+      <div class="body"><span class="k">Option B</span><h2>Limestone &amp; Daylight</h2><p>Quiet, tactile and calm. The closest to a five-star atmosphere, without becoming a hotel site.</p><a class="btn" href="/drafts/option-b.html">Open option B →</a></div></article>
+    <article class="opt"><div class="shots"><img src="/drafts/shots/option-c-desktop.jpg" alt="Option C desktop"><img src="/drafts/shots/option-c-mobile.jpg" alt="Option C mobile"></div>
+      <div class="body"><span class="k">Option C</span><h2>Specification Dossier</h2><p>Technical and precise. It reads like an owner's project brief, with decisions and stages up front.</p><a class="btn" href="/drafts/option-c.html">Open option C →</a></div></article>
+    <article class="opt"><div class="shots"><img src="/drafts/shots/option-d-desktop.jpg" alt="Option D desktop"><img src="/drafts/shots/option-d-mobile.jpg" alt="Option D mobile"></div>
+      <div class="body"><span class="k">Option D</span><h2>Gallery Index</h2><p>Radically minimal. Projects and people are presented as an index, with very little decoration.</p><a class="btn" href="/drafts/option-d.html">Open option D →</a></div></article>
+    <article class="opt"><div class="shots"><img src="/drafts/shots/option-e-desktop.jpg" alt="Option E desktop"><img src="/drafts/shots/option-e-mobile.jpg" alt="Option E mobile"></div>
+      <div class="body"><span class="k">Option E</span><h2>Split-Canvas Studio</h2><p>A fixed navigation rail with a scrolling canvas. It behaves more like an app than a page.</p><a class="btn" href="/drafts/option-e.html">Open option E →</a></div></article>
+    <article class="opt"><div class="shots"><img src="/drafts/shots/option-f-desktop.jpg" alt="Option F desktop"><img src="/drafts/shots/option-f-mobile.jpg" alt="Option F mobile"></div>
+      <div class="body"><span class="k">Option F</span><h2>Nocturne Gallery</h2><p>A dark edition, restrained and architectural, with photography leading.</p><a class="btn" href="/drafts/option-f.html">Open option F →</a></div></article>
+  </div>
+
+  <div class="notes">
+    <p>The audit behind these directions, with the copy deck and art direction, is <a href="/drafts/audit.md">here (Markdown)</a>. Two deck images were flagged in it: <code>10-boulevard-gurgaon.jpg</code> carries an AI-generator watermark and <code>nagrota-retail-hotel.jpg</code> shows garbled AI signage. SOP should replace both before launch.</p>
+  </div>
+</main>
+</body>
+</html>
