@@ -1,23 +1,25 @@
 import Link from "next/link";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 
+// Kept deliberately plain: Next.js embeds the root not-found boundary in every
+// page's payload, including the password page, so it must carry no site content.
 export default function NotFound() {
   return (
-    <>
-      <Header />
-      <main id="main">
-        <section className="page-hero dark" data-index="404">
-          <div className="container">
-            <span className="eyebrow">Page not found</span>
-            <h1>This page isn’t part of the plan.</h1>
-            <div className="hero-ctas">
-              <Link href="/" className="btn btn-primary">Return home <span className="arrow" aria-hidden="true">→</span></Link>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <main
+      style={{
+        minHeight: "100vh",
+        display: "grid",
+        placeItems: "center",
+        textAlign: "center",
+        padding: "24px 20px",
+        fontFamily: "var(--font-inter), system-ui, sans-serif",
+      }}
+    >
+      <div>
+        <p style={{ margin: 0, fontSize: 18 }}>Page not found.</p>
+        <p style={{ margin: "16px 0 0", fontSize: 14 }}>
+          <Link href="/">Return home</Link>
+        </p>
+      </div>
+    </main>
   );
 }
